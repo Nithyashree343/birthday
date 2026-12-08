@@ -1,0 +1,796 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For mental 🤍</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", sans-serif;
+    background: #C8A8E9;
+    color: #352442;
+    text-align: center;
+    line-height: 1.7;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* WELCOME SCREEN */
+
+.welcome {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 25px;
+    background: linear-gradient(135deg, #6D4B8D, #352442);
+    color: white;
+}
+
+.welcome h1 {
+    font-size: clamp(2rem, 7vw, 3.5rem);
+    line-height: 1.2;
+}
+
+.welcome p {
+    max-width: 500px;
+}
+
+/* BUTTONS */
+
+button {
+    background: #C8A8E9;
+    color: #352442;
+    border: 2px solid white;
+    border-radius: 30px;
+    padding: 14px 25px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 15px;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px #35244240;
+}
+
+/* BIRTHDAY PAGE */
+
+#birthdayPage {
+    padding: 35px 18px;
+}
+
+#birthdayPage > h1 {
+    color: #6D4B8D;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+}
+
+/* CARDS */
+
+.card {
+    max-width: 750px;
+    margin: 35px auto;
+    padding: 28px;
+    background: #FBF8FF;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px #35244225;
+}
+
+.card h2 {
+    color: #6D4B8D;
+    margin-bottom: 10px;
+}
+
+/* PHOTO GALLERY */
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+    align-items: start;
+}
+
+.gallery figure {
+    width: 100%;
+    min-width: 0;
+    background: white;
+    padding: 12px 12px 20px;
+    border-radius: 5px;
+    box-shadow: 0 6px 18px #35244225;
+    transform: rotate(-1deg);
+    transition: transform 0.3s ease;
+}
+
+.gallery figure:nth-child(even) {
+    transform: rotate(1deg);
+}
+
+.gallery figure:hover {
+    transform: translateY(-6px) rotate(0deg);
+}
+
+.gallery img {
+    display: block;
+    width: 100%;
+    height: 260px;
+    object-fit: contain;
+    object-position: center;
+    background: #F4EFF9;
+    border-radius: 3px;
+}
+
+.gallery figcaption {
+    margin-top: 12px;
+    color: #6D4B8D;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.gallery figure:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: 50%;
+    justify-self: center;
+}
+
+/* CHAT */
+
+.conversation-section {
+    max-width: 750px;
+}
+
+.chat-box {
+    background: #101014;
+    border-radius: 20px;
+    padding: 22px 13px;
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    text-align: left;
+    box-shadow: 0 8px 25px #35244230;
+    overflow: hidden;
+}
+
+.chat {
+    display: block;
+    width: fit-content;
+    max-width: 85%;
+    padding: 11px 16px;
+    margin: 0;
+    border-radius: 22px;
+    color: white;
+    font-size: 15px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.chat.received {
+    align-self: flex-start;
+    background: #303036;
+    color: white;
+    border-bottom-left-radius: 6px;
+}
+
+.chat.sent {
+    align-self: flex-end;
+    background: linear-gradient(135deg, #A020F0, #7138F5);
+    color: white;
+    border-bottom-right-radius: 6px;
+}
+
+/* BIRTHDAY LETTER */
+
+.letter-section {
+    max-width: 700px;
+}
+
+.letter-intro {
+    color: #6D4B8D;
+    margin: 15px auto;
+}
+
+.love-letter {
+    margin-top: 25px;
+    padding: 30px 25px;
+    background: linear-gradient(145deg, #FBF8FF, #EDE0FA);
+    border: 1px solid #C8A8E9;
+    border-radius: 15px;
+    text-align: left;
+    box-shadow: 0 8px 25px #35244218;
+    animation: letterAppear 0.8s ease;
+}
+
+.letter-top {
+    text-align: center;
+    color: #6D4B8D;
+    font-family: Georgia, serif;
+    font-size: 20px;
+    margin-bottom: 25px;
+}
+
+.love-letter p {
+    color: #493455;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 2;
+    margin-bottom: 18px;
+}
+
+.letter-sign {
+    text-align: right;
+    color: #6D4B8D;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-style: italic;
+    margin-top: 25px;
+    line-height: 1.9;
+}
+
+@keyframes letterAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* SECRET MESSAGE */
+
+#secret {
+    line-height: 1.9;
+    margin-top: 20px;
+    background: linear-gradient(145deg, #6D4B8D, #49345F);
+    color: white;
+    padding: 28px 24px;
+    border-radius: 18px;
+    box-shadow: 0 10px 28px #35244230;
+    animation: secretReveal 0.9s ease both;
+}
+
+#secret .heart-animation {
+    font-size: 2rem;
+    letter-spacing: 8px;
+    margin-bottom: 12px;
+    animation: heartFloat 1.8s ease-in-out infinite;
+}
+
+#secret h3 {
+    font-family: Georgia, serif;
+    font-size: clamp(1.25rem, 4vw, 1.7rem);
+    margin-bottom: 16px;
+    color: #F8EFFF;
+}
+
+#secret p {
+    max-width: 560px;
+    margin: 0 auto 18px;
+    font-family: Georgia, serif;
+    font-size: 1.05rem;
+    line-height: 2;
+}
+
+#secret h2 {
+    color: #FFE5F1;
+    font-size: clamp(1.35rem, 4vw, 1.8rem);
+    margin-top: 12px;
+}
+
+#secret .floating-hearts {
+    margin-top: 18px;
+    font-size: 1.4rem;
+    letter-spacing: 10px;
+    color: #F7DDF2;
+    animation: heartFloat 2.2s ease-in-out infinite;
+}
+
+@keyframes secretReveal {
+    from {
+        opacity: 0;
+        transform: translateY(22px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes heartFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+/* MUSIC PLAYER */
+
+.music {
+    position: fixed;
+    right: 15px;
+    bottom: 15px;
+    background: #6D4B8D;
+    color: white;
+    border: none;
+    z-index: 10;
+    border-radius: 30px;
+    padding: 12px 20px;
+    box-shadow: 0 5px 15px #35244240;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 25px;
+    background: #352442;
+    color: white;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    #birthdayPage {
+        padding: 25px 12px;
+    }
+
+    .card {
+        padding: 18px;
+        margin: 25px auto;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .gallery figure {
+        padding: 7px 7px 13px;
+    }
+
+    .gallery img {
+        height: 190px;
+    }
+
+    .gallery figure:last-child:nth-child(odd) {
+        width: 65%;
+    }
+
+    .gallery figcaption {
+        font-size: 0.8rem;
+    }
+
+    .chat-box {
+        padding: 17px 10px;
+        gap: 12px;
+    }
+
+    .chat {
+        font-size: 14px;
+        max-width: 90%;
+        padding: 10px 14px;
+    }
+
+    .love-letter {
+        padding: 22px 17px;
+    }
+
+    .love-letter p {
+        font-size: 15px;
+    }
+
+    .music {
+        right: 12px;
+        bottom: 12px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 350px) {
+    .gallery img {
+        height: 150px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- WELCOME SCREEN -->
+
+<section class="welcome" id="welcome">
+
+    <p>A LITTLE SURPRISE MADE WITH LOVE 💜</p>
+
+    <h1>
+        Happy Birthday,<br>
+        mental 🤍
+    </h1>
+
+    <p>
+        Someone made a little world just for you...
+    </p>
+
+    <button id="openSurprise">
+        Open your surprise ✨
+    </button>
+
+</section>
+
+
+<!-- BIRTHDAY PAGE -->
+
+<main id="birthdayPage" hidden>
+
+    <h1>Happy Birthday, mental 🤍</h1>
+
+    <p>
+        Out of everyone in this world,
+        I'm so glad I found you.
+    </p>
+
+
+    <!-- FIVE PHOTO MEMORIES -->
+
+    <section class="card">
+
+        <h2>Our Little Universe 📸</h2>
+
+        <p>
+            Five little memories,
+            one beautiful story. 💜
+        </p>
+
+        <div class="gallery">
+
+            <figure>
+                <img src="photos/photo1.jpeg" alt="Our first memory">
+                <figcaption>🤍</figcaption>
+            </figure>
+
+            <figure>
+                <img src="photos/photo2.jpeg" alt="A beautiful memory">
+                <figcaption>💜</figcaption>
+            </figure>
+
+            <figure>
+                <img src="photos/photo3.jpeg" alt="A special moment">
+                <figcaption>🩵</figcaption>
+            </figure>
+
+            <figure>
+                <img src="photos/photo4.jpeg" alt="Together forever">
+                <figcaption>💗</figcaption>
+            </figure>
+
+            <figure>
+                <img src="photos/photo5.jpeg" alt="Our favourite memory">
+                <figcaption>💖</figcaption>
+            </figure>
+
+        </div>
+
+    </section>
+
+
+    <!-- FIRST CONVERSATION -->
+
+    <section class="card conversation-section">
+
+        <h2>Where Our Story Began 💌</h2>
+
+        <p>
+            Our first conversation,
+            a memory I'll always keep. 🤍
+        </p>
+
+        <div class="chat-box">
+
+            <p class="chat received">?? 🙄</p>
+
+            <p class="chat sent">CSK fan dhana??</p>
+
+            <p class="chat sent">Ipo MI ah?</p>
+
+            <p class="chat received">CSK fan dha</p>
+
+            <p class="chat sent">
+                Apro enna MI nu potruringa!!
+            </p>
+
+            <p class="chat received">
+                Hardik ah pudikum
+            </p>
+
+            <p class="chat sent">Ok ok</p>
+
+            <p class="chat received">Mm</p>
+
+            <p class="chat received">
+                Neenga endha dept?
+            </p>
+
+            <p class="chat sent">
+                Royal Mech 💜
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- MY LITTLE LETTER -->
+
+    <section class="card letter-section">
+
+        <h2>A Little Letter For You 🤍</h2>
+
+        <p class="letter-intro">
+            There are some feelings I can't explain,
+            but I want you to know them today. 💜
+        </p>
+
+        <button id="openLetter">
+            Open your letter 💌
+        </button>
+
+        <div id="letter" class="love-letter" hidden>
+
+            <div class="letter-top">
+                To my favourite person!!🤍
+            </div>
+
+            <p>Happiest Birthday to my 💝</p>
+
+            <p>
+                En life la enaku kedacha most special person
+                Unkooda irukumbothu kedaikra
+                happiness and comfort feel yaar kittayum
+                kedachadhu illa. 🥹🤍
+            </p>
+
+            <p>
+                Enna nadandhalum enna vittu poiradha.
+                And always remember, I'll always be there
+                for you, no matter what.
+                Eppovume ippadiye en kooda iru! 🫂❤️‍🩹
+            </p>
+
+            <p>
+                Once again Happiest Birthday my
+                Mental! 💝
+            </p>
+
+            <div class="letter-sign">
+                With lots of love,<br>
+                Your loosu ♡
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SECRET MESSAGE -->
+
+    <section class="card">
+
+        <h2>One Last Thing... 🌙</h2>
+
+        <button id="openSecret">
+            Tap for a secret ♡
+        </button>
+
+        <div id="secret" class="secret-message" hidden>
+
+            <div class="heart-animation">💜 🥹 💗</div>
+
+            <h3>A Little Something From My Heart ♡</h3>
+
+            <p>
+                Honestly, I just want you to know how much you mean to me.
+                I'm truly lucky to have you in my life.
+                Even when things aren't okay, you're always there for me.
+                No matter what happens, you'll always have a special place
+                in my heart.
+                Thank you for making my life more beautiful just by being in it.
+            </p>
+
+            <h2>I likeee you so much!! 😙🥺❤️🫂</h2>
+
+            <div class="floating-hearts">♡ ♥ ♡ ♥ ♡</div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        Made with love, just for you 💜
+    </footer>
+
+</main>
+
+
+<!-- ONE SONG -->
+
+<audio id="song" loop>
+    <source src="music/birthday-song.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music" id="musicButton" hidden>
+    ♫ Play Music
+</button>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+const welcome = document.getElementById("welcome");
+
+const birthdayPage = document.getElementById("birthdayPage");
+
+const song = document.getElementById("song");
+
+const musicButton = document.getElementById("musicButton");
+
+
+// OPEN BIRTHDAY SURPRISE
+
+document.getElementById("openSurprise").onclick =
+async function() {
+
+    welcome.hidden = true;
+
+    birthdayPage.hidden = false;
+
+    musicButton.hidden = false;
+
+    window.scrollTo(0, 0);
+
+    try {
+
+        await song.play();
+
+        musicButton.textContent = "♫ Pause Music";
+
+    } catch (error) {
+
+        musicButton.textContent = "♫ Play Music";
+
+        console.log("Song could not start:", error);
+
+    }
+
+};
+
+
+// PLAY AND PAUSE MUSIC
+
+musicButton.onclick = async function() {
+
+    if (song.paused) {
+
+        try {
+
+            await song.play();
+
+            musicButton.textContent = "♫ Pause Music";
+
+        } catch (error) {
+
+            alert("Please check your MP3 file in the music folder.");
+
+        }
+
+    } else {
+
+        song.pause();
+
+        musicButton.textContent = "♫ Play Music";
+
+    }
+
+};
+
+
+// UPDATE BUTTON WHEN SONG STARTS
+
+song.addEventListener("play", function() {
+
+    musicButton.textContent = "♫ Pause Music";
+
+});
+
+
+// UPDATE BUTTON WHEN SONG PAUSES
+
+song.addEventListener("pause", function() {
+
+    musicButton.textContent = "♫ Play Music";
+
+});
+
+
+// SHOW ERROR IF SONG CANNOT LOAD
+
+song.addEventListener("error", function() {
+
+    console.log("Song not found. Check music/birthday-song.mp3");
+
+});
+
+
+// OPEN AND CLOSE BIRTHDAY LETTER
+
+document.getElementById("openLetter").onclick =
+function() {
+
+    const letter = document.getElementById("letter");
+
+    letter.hidden = !letter.hidden;
+
+    document.getElementById("openLetter").textContent =
+        letter.hidden
+        ? "Open your letter 💌"
+        : "Close your letter ♡";
+
+};
+
+
+// REVEAL AND HIDE SECRET MESSAGE
+
+document.getElementById("openSecret").onclick =
+function() {
+
+    const secret = document.getElementById("secret");
+
+    secret.hidden = !secret.hidden;
+
+    document.getElementById("openSecret").textContent =
+        secret.hidden
+        ? "Tap for a secret ♡"
+        : "Hide secret ♡";
+
+};
+
+</script>
+
+</body>
+</html>

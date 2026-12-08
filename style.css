@@ -1,0 +1,289 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --lilac: #C8A8E9;
+    --purple: #6D4B8D;
+    --dark-purple: #352442;
+    --white: #FBF8FF;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", sans-serif;
+    background: var(--lilac);
+    color: var(--dark-purple);
+    text-align: center;
+    line-height: 1.7;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* WELCOME SCREEN */
+.welcome {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 25px;
+    background: linear-gradient(
+        135deg,
+        var(--purple),
+        var(--dark-purple)
+    );
+    color: white;
+}
+
+.welcome h1 {
+    font-size: clamp(2rem, 7vw, 3.5rem);
+    line-height: 1.2;
+}
+
+.welcome p {
+    max-width: 500px;
+}
+
+/* BUTTONS */
+button {
+    background: var(--lilac);
+    color: var(--dark-purple);
+    border: 2px solid white;
+    border-radius: 30px;
+    padding: 14px 25px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px #35244240;
+}
+
+/* BIRTHDAY PAGE */
+#birthdayPage {
+    padding: 35px 18px;
+}
+
+#birthdayPage > h1 {
+    color: var(--purple);
+    font-size: clamp(2rem, 6vw, 3.5rem);
+}
+
+/* CARDS */
+.card {
+    max-width: 750px;
+    margin: 35px auto;
+    padding: 28px;
+    background: var(--white);
+    border-radius: 20px;
+    box-shadow: 0 8px 25px #35244225;
+}
+
+.card h2 {
+    color: var(--purple);
+    margin-bottom: 10px;
+}
+
+/* PHOTO GALLERY */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+    align-items: start;
+}
+
+.gallery figure {
+    width: 100%;
+    min-width: 0;
+    background: white;
+    padding: 12px 12px 20px;
+    border-radius: 5px;
+    box-shadow: 0 6px 18px #35244225;
+    transform: rotate(-1deg);
+    transition: transform 0.3s ease;
+}
+
+.gallery figure:nth-child(even) {
+    transform: rotate(1deg);
+}
+
+.gallery figure:hover {
+    transform: translateY(-6px) rotate(0deg);
+}
+
+.gallery img {
+    display: block;
+    width: 100%;
+    height: 260px;
+    object-fit: contain;
+    object-position: center;
+    background: #F4EFF9;
+    border-radius: 3px;
+}
+
+.gallery figcaption {
+    margin-top: 12px;
+    color: var(--purple);
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+/* CENTER FIFTH PHOTO */
+.gallery figure:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: 50%;
+    justify-self: center;
+}
+
+/* FIRST CONVERSATION - CHAT STYLE */
+.chat-box {
+    max-width: 520px;
+    margin: 25px auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 10px 0;
+}
+
+.chat {
+    width: fit-content;
+    max-width: 85%;
+    padding: 10px 17px;
+    border-radius: 20px;
+    font-size: 15px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.chat.received {
+    align-self: flex-start;
+    background: #EEEAF2;
+    color: var(--dark-purple);
+    border-bottom-left-radius: 5px;
+}
+
+.chat.sent {
+    align-self: flex-end;
+    background: linear-gradient(
+        135deg,
+        #9B55D5,
+        #7136C8
+    );
+    color: white;
+    border-bottom-right-radius: 5px;
+}
+
+/* BIRTHDAY LETTER */
+#letter,
+#secret {
+    line-height: 1.9;
+    margin-top: 20px;
+    white-space: pre-line;
+}
+
+#letter {
+    color: var(--purple);
+}
+
+/* SECRET MESSAGE */
+#secret {
+    background: var(--purple);
+    color: white;
+    padding: 20px;
+    border-radius: 15px;
+}
+
+/* MUSIC BUTTON */
+.music {
+    position: fixed;
+    right: 15px;
+    bottom: 15px;
+    background: var(--purple);
+    color: white;
+    border: none;
+    z-index: 10;
+}
+
+/* FOOTER */
+footer {
+    padding: 25px;
+    background: var(--dark-purple);
+    color: white;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 600px) {
+
+    #birthdayPage {
+        padding: 25px 12px;
+    }
+
+    .card {
+        padding: 18px;
+        margin: 25px auto;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .gallery figure {
+        padding: 7px 7px 13px;
+    }
+
+    .gallery img {
+        height: 190px;
+    }
+
+    .gallery figure:last-child:nth-child(odd) {
+        width: 65%;
+    }
+
+    .gallery figcaption {
+        font-size: 0.8rem;
+    }
+
+    .chat {
+        font-size: 14px;
+        padding: 9px 13px;
+    }
+
+    .music {
+        right: 12px;
+        bottom: 12px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 350px) {
+    .gallery img {
+        height: 150px;
+    }
+}
+
+/* REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
